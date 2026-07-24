@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap");
+
+:root {
+  --ink: #1b2a4a;
+  --ink-soft: #2a3c63;
+  --paper: #fbfaf7;
+  --paper-line: #e3ddce;
+  --slate: #26303d;
+  --slate-muted: #6b7280;
+  --gold: #c98a2c;
+  --gold-soft: #f1e2c4;
+  --ok: #3f7d58;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--slate);
+  font-family: var(--font-body);
+}
+
+/* ---------- Navbar ---------- */
+.dashboard .navbar,
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ink);
+  color: #fdfcf9;
+  padding: 1.1rem 2rem;
+  border-bottom: 3px solid var(--gold);
+}
+
+.navbar h1,
+.navbar .navbar-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* ---------- Body wrapper ---------- */
+.dashboard-body {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 4rem;
+}
+
+/* ---------- Tabs: styled like ledger tab dividers ---------- */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--paper-line);
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  padding: 0.65rem 1.1rem;
+  color: var(--slate-muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--slate);
+}
+
+.tab.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Messages ---------- */
+.message {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ok);
+  background: #eef5f0;
+  border: 1px solid #cfe4d7;
+  border-radius: 4px;
+  padding: 0.6rem 0.9rem;
+  margin: 0 0 1.25rem;
+}
+
+/* ---------- Panels: subtle ruled-paper feel ---------- */
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 1px 2px rgba(27, 42, 74, 0.04);
+}
+
+.panel table,
+.panel ul {
+  width: 100%;
+}
+
+.panel table tr,
+.panel li {
+  border-bottom: 1px dashed var(--paper-line);
+}
+
+/* ---------- Create user panel ---------- */
+.create-panel {
+  border-top: 3px solid var(--gold);
+}
+
+.create-panel-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.create-panel input,
+.create-panel select,
+.create-panel textarea {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--slate);
+  margin-bottom: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.create-panel input:focus,
+.create-panel select:focus,
+.create-panel textarea:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+
+.create-panel button[type="submit"],
+.create-panel .submit-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: #fdfcf9;
+  border: none;
+  border-radius: 4px;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.create-panel button[type="submit"]:hover,
+.create-panel .submit-btn:hover {
+  background: var(--ink-soft);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 1rem 1.25rem;
+  }
+
+  .dashboard-body {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .tabs {
+    overflow-x: auto;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .create-panel button {
+    transition: none;
+  }
+}
