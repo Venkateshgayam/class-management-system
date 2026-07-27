@@ -1,5 +1,4 @@
 const jwt = require("jsonwebtoken");
-const SECRET_KEY = "classadmin_secret";
 
 const verifyToken = (req, res, next) => {
   const token = req.headers.authorization?.split(" ")[1];
@@ -9,7 +8,7 @@ const verifyToken = (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, SECRET_KEY);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;
     next();
   } catch (err) {
@@ -31,4 +30,11 @@ const verifyTeacher = (req, res, next) => {
   next();
 };
 
-module.exports = { verifyToken, verifyAdmin, verifyTeacher };
+const verifyStudent = (req, res, next) => {
+  if (req.user.role !== "student" && req.user.role !== "admin") {
+    return res.status(403).json({ message: "Student access only" });
+  }
+  next();
+};
+
+module.exports = { verifyToken, verifyAdmin, verifyTeacher, verifyStudent };

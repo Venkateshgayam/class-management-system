@@ -9,7 +9,7 @@ export function validateUser(data, isEdit = false) {
     errors.email = "Email must contain @";
   }
 
-  if (!isEdit) {
+  if (!isEdit || (data.password && data.password.trim() !== "")) {
     if (!data.password || data.password.length < 6) {
       errors.password = "Password must be at least 6 characters";
     } else if (!/[A-Za-z]/.test(data.password) || !/[0-9]/.test(data.password) || !/[^A-Za-z0-9]/.test(data.password)) {
@@ -25,12 +25,16 @@ export function validateUser(data, isEdit = false) {
     errors.subject = "Subject is required";
   }
 
+  if (data.role === "teacher" && (!data.teacherId || !data.teacherId.trim())) {
+    errors.teacherId = "Employee ID is required";
+  }
+
   if (data.role === "student") {
     if (!data.address || !data.address.trim()) {
       errors.address = "Address is required";
     }
-    if (!data.grade || isNaN(data.grade) || Number(data.grade) < 5 || Number(data.grade) > 10) {
-      errors.grade = "Grade must be between 5 and 10 (below 5 is fail)";
+    if (!data.rollNumber || !data.rollNumber.trim()) {
+      errors.rollNumber = "Roll Number is required";
     }
   }
 
@@ -56,8 +60,8 @@ export function validateStudent(data) {
     errors.address = "Address is required";
   }
 
-  if (!data.grade || isNaN(data.grade) || Number(data.grade) < 5 || Number(data.grade) > 10) {
-    errors.grade = "Grade must be between 5 and 10 (below 5 is fail)";
+  if (!data.rollNumber || !data.rollNumber.trim()) {
+    errors.rollNumber = "Roll Number is required";
   }
 
   return errors;

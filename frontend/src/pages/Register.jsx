@@ -1,12 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import API from "../api/axios";
+import API from "../api";
 import { validateUser } from "../utils/validation";
 import "../styles/Auth.css";
 
 const Register = () => {
   const navigate = useNavigate();
-  const [readOnly, setReadOnly] = useState(true);
   const [message, setMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
@@ -14,12 +13,7 @@ const Register = () => {
     password: "",
     phone: "",
     address: "",
-    grade: "",
   });
-
-  useEffect(() => {
-    setTimeout(() => setReadOnly(false), 500);
-  }, []);
 
   const handleRegister = async () => {
     const errors = validateUser({ ...formData, role: "student" });
@@ -31,7 +25,7 @@ const Register = () => {
     try {
       const response = await API.post("/register", formData);
       setMessage(response.data.message);
-      setFormData({ name: "", email: "", password: "", phone: "", address: "", grade: "" });
+      setFormData({ name: "", email: "", password: "", phone: "", address: "" });
       navigate("/login", { replace: true });
     } catch (err) {
       setMessage(err.response?.data?.message || "Error registering");
@@ -49,8 +43,6 @@ const Register = () => {
             type="text"
             placeholder="Full Name"
             value={formData.name}
-            readOnly={readOnly}
-            onFocus={() => setReadOnly(false)}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             autoComplete="off"
           />
@@ -58,8 +50,6 @@ const Register = () => {
             type="email"
             placeholder="Email"
             value={formData.email}
-            readOnly={readOnly}
-            onFocus={() => setReadOnly(false)}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             autoComplete="off"
           />
@@ -67,8 +57,6 @@ const Register = () => {
             type="password"
             placeholder="Password"
             value={formData.password}
-            readOnly={readOnly}
-            onFocus={() => setReadOnly(false)}
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
             autoComplete="new-password"
           />
@@ -76,8 +64,6 @@ const Register = () => {
             type="text"
             placeholder="Phone"
             value={formData.phone}
-            readOnly={readOnly}
-            onFocus={() => setReadOnly(false)}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             autoComplete="off"
           />
@@ -85,18 +71,7 @@ const Register = () => {
             type="text"
             placeholder="Address"
             value={formData.address}
-            readOnly={readOnly}
-            onFocus={() => setReadOnly(false)}
             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-            autoComplete="off"
-          />
-          <input
-            type="text"
-            placeholder="Grade"
-            value={formData.grade}
-            readOnly={readOnly}
-            onFocus={() => setReadOnly(false)}
-            onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
             autoComplete="off"
           />
           <button type="button" className="auth-btn" onClick={handleRegister}>

@@ -10,17 +10,11 @@ function UserForm({ formData, setFormData, editId, onSubmit }) {
     onSubmit();
   };
 
-  return (
-    <div className="form-card">
-      <h2>{editId ? "Edit User" : "Create User"}</h2>
+  const roleLabel = formData.role === "teacher" ? "Teacher" : "Student";
 
-      <select
-        value={formData.role}
-        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-      >
-        <option value="teacher">Teacher</option>
-        <option value="student">Student</option>
-      </select>
+  return (
+    <div className={`form-card form-role-${formData.role}`}>
+      <h2>{editId ? `Edit ${roleLabel}` : `Create ${roleLabel}`}</h2>
 
       <input
         placeholder="Name"
@@ -45,11 +39,19 @@ function UserForm({ formData, setFormData, editId, onSubmit }) {
       />
 
       {formData.role === "teacher" && (
-        <input
-          placeholder="Subject"
-          value={formData.subject}
-          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-        />
+        <>
+          <input
+            placeholder="Employee ID (required)"
+            value={formData.teacherId || ""}
+            onChange={(e) => setFormData({ ...formData, teacherId: e.target.value })}
+            required
+          />
+          <input
+            placeholder="Subject"
+            value={formData.subject}
+            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+          />
+        </>
       )}
 
       {formData.role === "student" && (
@@ -60,9 +62,22 @@ function UserForm({ formData, setFormData, editId, onSubmit }) {
             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
           />
           <input
-            placeholder="Grade"
-            value={formData.grade}
-            onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+           placeholder="Roll Number"
+           value={formData.rollNumber || ""}
+           onChange={(e) => setFormData({ ...formData, rollNumber: e.target.value })}
+/>
+          {editId && (
+            <input
+              placeholder="Marks"
+              type="number"
+              value={formData.marks || ""}
+              onChange={(e) => setFormData({ ...formData, marks: e.target.value })}
+            />
+          )}
+          <input
+            placeholder="Class"
+            value={formData.className || ""}
+            onChange={(e) => setFormData({ ...formData, className: e.target.value })}
           />
         </>
       )}

@@ -1,45 +1,23 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
+const express = require('express')
+const cors = require('cors')
+require('dotenv').config()
+const connectDB = require('./db')
+const authRoutes = require('./routes/authRoutes')
 
-const app = express();
+const app = express()
 
-const authRoutes = require("./routes/authRoutes");
+app.use(cors())
+app.use(express.json())
 
+connectDB()
 
-// Allow React frontend to access backend
-app.use(cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true
-}));
-
-
-// Read JSON data from frontend
-app.use(express.json());
-
-
-// MongoDB connection
-mongoose.connect("mongodb://127.0.0.1:27017/classAdmin")
-.then(() => {
-    console.log("MongoDB connected");
+app.get('/', (req, res) => {
+    res.send('Server is working')
 })
-.catch((err) => {
-    console.log("MongoDB connection error:", err);
-});
 
+app.use('/api/auth', authRoutes)
 
-// Test route
-app.get("/", (req, res) => {
-    res.send("Backend is working");
-});
-
-
-// Auth routes
-app.use("/api/auth", authRoutes);
-
-
-// Start server
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
-});
+const PORT = process.env.PORT || 5000
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`)
+})

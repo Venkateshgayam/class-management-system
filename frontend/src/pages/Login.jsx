@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../api/axios";
+import API from "../api";
 import { validateLogin } from "../utils/validation";
 import "../styles/Auth.css";
 
@@ -28,9 +28,11 @@ const Login = () => {
     try {
       const response = await API.post("/login", { email, password });
       const { token, role, user } = response.data;
+
       localStorage.setItem("token", token);
       localStorage.setItem("role", role);
       localStorage.setItem("user", JSON.stringify(user));
+
       if (role === "admin") navigate("/admin", { replace: true });
       else if (role === "teacher") navigate("/teacher", { replace: true });
       else if (role === "student") navigate("/student", { replace: true });
@@ -42,24 +44,27 @@ const Login = () => {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>Welcome Back</h2>
-        <p className="auth-subtitle">Login to your account</p>
+        <p className="auth-subtitle">Sign in to your account</p>
         {message && <p className="auth-error">{message}</p>}
+
         <input
           type="email"
-          placeholder="Enter Email"
+          placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           autoComplete="off"
         />
         <input
           type="password"
-          placeholder="Enter Password"
+          placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="new-password"
         />
-        <button className="auth-btn" onClick={handleLogin}>Login</button>
+        <button className="auth-btn" onClick={handleLogin}>
+          Sign In
+        </button>
+
       </div>
     </div>
   );
